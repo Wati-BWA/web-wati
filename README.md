@@ -1,67 +1,118 @@
 # Wati Admin Panel
 
-Panel web administrativo para el servicio IoT **Wati**: mapa interactivo de Santa Cruz, gestión de clientes y registro de instalaciones por técnicos.
+Panel administrativo frontend para la gestión de clientes y dispositivos IoT del proyecto **Wati**. Incluye mapas interactivos, registro de instalaciones y control de acceso por roles.
 
-## Características
+**Estado:** listo para desarrollo local (Vite + React). Vite 8 usado en este repo.
 
-- Mapa Leaflet + OpenStreetMap con distritos en GeoJSON y marcadores de dispositivos
-- Listado y búsqueda de clientes (`users` con `role: client`)
-- Formulario de registro de clientes (datos, ubicación, dispositivo IoT)
-- Autenticación Google + control de roles (`admin` / `technician`)
-- Cloud Functions: `registerClient`, `setAdminClaim`
-- Modo demo local sin Firebase (`VITE_DEMO_MODE=true`)
+## Contenido
 
-## Inicio rápido
+- Descripción
+- Requisitos
+- Instalación y desarrollo
+- Configuración de Firebase
+- Scripts disponibles
+- Estructura del proyecto
+- Despliegue
+
+## Descripción
+
+Proyecto React (Vite) que proporciona:
+
+- Vista de mapa con distritos (GeoJSON) y marcadores de dispositivos.
+- CRUD básico de clientes y registro de instalaciones.
+- Autenticación con Google y control de roles (`admin`, `technician`).
+- Modo demo local para desarrollo sin Firebase.
+
+## Requisitos
+
+- Node.js >= 18 (probado con Node 22)
+- npm
+
+## Instalación
+
+1. Instala dependencias:
 
 ```bash
 npm install
-npm run dev
 ```
 
-Con `.env` que incluya `VITE_DEMO_MODE=true` (ya incluido por defecto) puedes explorar el panel con datos de ejemplo.
+1. Levantar modo desarrollo:
 
-## Configuración Firebase
+```bash
+npm run dev
+# Visita: http://localhost:5173
+```
 
-1. Crea una app web en el proyecto Firebase del equipo mobile.
-2. Copia `.env.example` a `.env` y completa las variables `VITE_FIREBASE_*`.
-3. Desactiva el modo demo: `VITE_DEMO_MODE=false`.
-4. Habilita **Google Sign-In** en Authentication.
-5. Añade el correo del admin en la variable de entorno de la función:
-   `ALLOWED_ADMIN_EMAILS=admin@tuempresa.com`
-6. Tras el primer login, invoca `setAdminClaim` (desde la consola o un script) y vuelve a iniciar sesión.
-
-## Despliegue
+1. Generar build de producción:
 
 ```bash
 npm run build
-firebase deploy --only hosting,functions,firestore:rules
 ```
 
-## Estructura
+## Variables de entorno
+
+- Copia `.env.example` a `.env` y añade tus valores (si existe). Opciones importantes:
+  - `VITE_DEMO_MODE=true` — activa datos demo locales.
+  - `VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_AUTH_DOMAIN`, etc. — credenciales Firebase.
+
+No incluya credenciales sensibles en el repositorio.
+
+## Configuración de Firebase
+
+1. Crea la app web en Firebase Console.
+2. Completa las variables `VITE_FIREBASE_*` en `.env`.
+3. Habilita Google Sign-In en Authentication.
+4. Si usas funciones cloud, despliega con `firebase deploy --only functions` y configura `ALLOWED_ADMIN_EMAILS` según corresponda.
+
+Nota: para desarrollo rápido puedes mantener `VITE_DEMO_MODE=true`.
+
+## Scripts (resumen)
+
+```bash
+npm run dev      # Servidor de desarrollo
+npm run build    # Build de producción
+npm run preview  # Previsualizar el build
+npm run lint     # Ejecutar ESLint
+```
+
+## Estructura principal
 
 ```
+package.json
 src/
-  components/   MapView, ClientList, RegisterClientForm, LocationPicker
-  hooks/        useFirebaseAuth, useClients, useDevices
-  layouts/      DashboardLayout
-  pages/        Login, Map, Clients, ClientDetail, RegisterClient
-  services/     firebase.js
-public/geodata/ santa-cruz-districts.geojson
-functions/      registerClient, setAdminClaim
+  main.jsx              # Entrada
+  App.jsx               # Rutas y layout
+  components/           # Componentes UI (MapView, ClientList, etc.)
+  pages/                # Páginas por ruta
+  hooks/                # Hooks personalizados
+  services/firebase.js  # Inicialización Firebase
+public/geodata/         # GeoJSON de distritos
 ```
 
-## Paleta de colores
+## Despliegue
 
-| Uso        | Color     |
-|------------|-----------|
-| Primary    | `#4A9B8A` |
-| Secondary  | `#C46D5E` |
-| Accent     | `#C77966` |
-| Neutral    | `#747876` |
-| Background | `#f5f5f5` |
+Ejemplo con Firebase Hosting:
 
-Fuentes: **Space Grotesk** (títulos), **Inter** (cuerpo).
+```bash
+npm run build
+firebase deploy --only hosting,firestore:rules,functions
+```
 
-## Nota sobre GeoJSON
+Otras plataformas (Netlify/Vercel) aceptan la carpeta `dist/` generada por `npm run build`.
 
-El archivo `public/geodata/santa-cruz-districts.geojson` usa polígonos aproximados para desarrollo. Sustitúyelo por el shapefile oficial de distritos municipales cuando esté disponible.
+## Troubleshooting
+
+- Si Vite falla con errores de "native binding" (rolldown), elimina `node_modules` y `package-lock.json` y ejecuta `npm install` de nuevo.
+- Para exponer el servidor en la LAN: `npm run dev -- --host`.
+
+## Contribuir
+
+- Crea una rama por feature y abre un PR.
+- Ejecuta `npm run lint` antes de subir.
+
+## Contacto
+
+- Autor: Moisés
+
+---
+Archivo actualizado por asistente para mejorar estructura y claridad. Ajusta las secciones de configuración según tu entorno.
