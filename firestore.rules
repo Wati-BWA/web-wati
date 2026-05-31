@@ -1,0 +1,35 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function hasRole(role) {
+      return isSignedIn() && request.auth.token.role == role;
+    }
+
+    function isStaff() {
+      return isSignedIn() &&
+        (request.auth.token.role == 'admin' || request.auth.token.role == 'technician');
+    }
+
+    match /admins/{userId} {
+      allow read: if isSignedIn() && request.auth.uid == userId;
+      allow write: if false;
+    }
+
+    match /users/{userId} {
+      allow read: if isStaff() || (isSignedIn() && request.auth.uid == userId);
+      allow create, update: if isStaff();
+      allow delete: if hasRole('admin');
+    }
+
+    match /devices/{deviceId} {
+      allow read: if isStaff() ||
+        (isSignedIn() && resource.data.userId == request.auth.uid);
+      allow create, update: if isStaff();
+      allow delete: if hasRole('admin');
+    }
+  }
+}

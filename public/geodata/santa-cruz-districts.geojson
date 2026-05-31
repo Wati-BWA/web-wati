@@ -1,0 +1,90 @@
+{
+  "type": "FeatureCollection",
+  "name": "Santa Cruz de la Sierra - Zonas administrativas (aproximado)",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": { "name": "Centro", "code": "SC-01" },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [-63.195, -17.795],
+          [-63.168, -17.795],
+          [-63.168, -17.772],
+          [-63.195, -17.772],
+          [-63.195, -17.795]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Equipetrol / Norte", "code": "SC-02" },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [-63.180, -17.772],
+          [-63.150, -17.772],
+          [-63.150, -17.748],
+          [-63.180, -17.748],
+          [-63.180, -17.772]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Plan 3000 / Sur", "code": "SC-03" },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [-63.200, -17.820],
+          [-63.160, -17.820],
+          [-63.160, -17.795],
+          [-63.200, -17.795],
+          [-63.200, -17.820]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Este / Virgen de Cotoca", "code": "SC-04" },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [-63.150, -17.800],
+          [-63.110, -17.800],
+          [-63.110, -17.760],
+          [-63.150, -17.760],
+          [-63.150, -17.800]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Oeste / Doble Vía", "code": "SC-05" },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [-63.230, -17.790],
+          [-63.195, -17.790],
+          [-63.195, -17.755],
+          [-63.230, -17.755],
+          [-63.230, -17.790]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Warnes / Periferia Norte", "code": "SC-06" },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [-63.190, -17.748],
+          [-63.130, -17.748],
+          [-63.130, -17.710],
+          [-63.190, -17.710],
+          [-63.190, -17.748]
+        ]]
+      }
+    }
+  ]
+}
